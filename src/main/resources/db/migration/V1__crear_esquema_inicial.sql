@@ -1,0 +1,3 @@
+CREATE SCHEMA taller;
+CREATE SCHEMA padron;
+
