@@ -1,0 +1,454 @@
+{
+  "info": {
+    "_postman_id": "a3b06fd9-4666-4589-8e8d-1175b079531a",
+    "name": "BikeApp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39853954"
+  },
+  "item": [
+    {
+      "name": "Cliente",
+      "item": [
+        {
+          "name": "obtenerClientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/clientes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "clientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "saveCliente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\n    \"nombre\" : \"Pepito gonzales\",\n    \"dni\" : \"20189377\",\n    \"telefono\": \"+54 343 5111461\",\n    \"email\": \"pepitogonzales@gmail.com\",\n    \"direccion\": \"Calle prueba 1234\",\n    \"estado\": true,\n    \"descripcion\": \"Pepito gonzales es crack\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/clientes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "clientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "findClientePorId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/clientes/:Id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                ":Id"
+              ],
+              "variable": [
+                {
+                  "key": "Id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateCliente",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "    {\n        \"telefono\": \"+54 343 6109744\",\n        \"nombre\": \"Thiago Martinez EDITADO\",\n        \"dni\": \"45337016\",\n        \"email\": \"thiagomartinezz164@gmail.com\",\n        \"direccion\": \"Calle prueba 123\",\n        \"estado\": true,\n        \"descripcion\": \"Vive lejos\"\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/clientes/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteCliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/clientes/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "clientes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Marca_Modelo",
+      "item": [
+        {
+          "name": "getAllMarcas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/marcas-bicicleta",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "marcas-bicicleta"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "saveMarca",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombreMarca\": \"Trek\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/marcas-bicicleta",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "marcas-bicicleta"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "saveAllMarcas",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n    {\n        \"nombreMarca\": \"Trek\"\n    },\n    {\n        \"nombreMarca\": \"Specialized\"\n    },\n    {\n        \"nombreMarca\": \"Giant\"\n    },\n    {\n        \"nombreMarca\": \"OXFORD\"\n    },\n    {\n        \"nombreMarca\": \"BIANCHI\"\n    },\n    {\n        \"nombreMarca\": \"NORCO\"\n    },\n    {\n        \"nombreMarca\": \"Cannondale\"\n    },\n    {\n        \"nombreMarca\": \"SCOTT\"\n    },\n    {\n        \"nombreMarca\": \"Sunpeed\"\n    },\n    {\n        \"nombreMarca\": \"JEEP\"\n    },\n    {\n        \"nombreMarca\": \"Polygon\"\n    },\n    {\n        \"nombreMarca\": \"p3\"\n    },\n    {\n        \"nombreMarca\": \"TOTEM\"\n    },\n    {\n        \"nombreMarca\": \"ALTITUDE\"\n    },\n    {\n        \"nombreMarca\": \"COMMENCAL\"\n    },\n    {\n        \"nombreMarca\": \"Canyon\"\n    },\n    {\n        \"nombreMarca\": \"GT\"\n    },\n    {\n        \"nombreMarca\": \"ROCK SHOX\"\n    },\n    {\n        \"nombreMarca\": \"Merida\"\n    },\n    {\n        \"nombreMarca\": \"KTM\"\n    },\n    {\n        \"nombreMarca\": \"LIV\"\n    },\n    {\n        \"nombreMarca\": \"ORBEA\"\n    },\n    {\n        \"nombreMarca\": \"CUBE\"\n    },\n    {\n        \"nombreMarca\": \"Santa Cruz\"\n    },\n    {\n        \"nombreMarca\": \"FOX\"\n    },\n    {\n        \"nombreMarca\": \"Kona\"\n    },\n    {\n        \"nombreMarca\": \"FAUCON\"\n    },\n    {\n        \"nombreMarca\": \"Raleigh\"\n    },\n    {\n        \"nombreMarca\": \"LAHSEN\"\n    },\n    {\n        \"nombreMarca\": \"Venzo\"\n    },\n    {\n        \"nombreMarca\": \"BMC\"\n    },\n    {\n        \"nombreMarca\": \"YT\"\n    },\n    {\n        \"nombreMarca\": \"OZARK TRAIL\"\n    },\n    {\n        \"nombreMarca\": \"Felt\"\n    },\n    {\n        \"nombreMarca\": \"Trinx\"\n    },\n    {\n        \"nombreMarca\": \"Upland\"\n    },\n    {\n        \"nombreMarca\": \"Twitter\"\n    },\n    {\n        \"nombreMarca\": \"RAM\"\n    },\n    {\n        \"nombreMarca\": \"Best\"\n    },\n    {\n        \"nombreMarca\": \"Rockshox\"\n    },\n    {\n        \"nombreMarca\": \"AVALANCHE\"\n    },\n    {\n        \"nombreMarca\": \"PIVOT\"\n    },\n    {\n        \"nombreMarca\": \"mondraker\"\n    },\n    {\n        \"nombreMarca\": \"715 INDUSTRIES\"\n    },\n    {\n        \"nombreMarca\": \"Java\"\n    },\n    {\n        \"nombreMarca\": \"Generica\"\n    },\n    {\n        \"nombreMarca\": \"RADOST\"\n    },\n    {\n        \"nombreMarca\": \"SIN nombreMarca\"\n    },\n    {\n        \"nombreMarca\": \"Fantic\"\n    },\n    {\n        \"nombreMarca\": \"Whyte\"\n    },\n    {\n        \"nombreMarca\": \"Alubike\"\n    },\n    {\n        \"nombreMarca\": \"Fuji\"\n    },\n    {\n        \"nombreMarca\": \"PINARELLO\"\n    },\n    {\n        \"nombreMarca\": \"Bergamont\"\n    },\n    {\n        \"nombreMarca\": \"Cervelo\"\n    },\n    {\n        \"nombreMarca\": \"FIRE BIRD\"\n    },\n    {\n        \"nombreMarca\": \"Rockrider\"\n    },\n    {\n        \"nombreMarca\": \"VISION\"\n    },\n    {\n        \"nombreMarca\": \"Fixie\"\n    },\n    {\n        \"nombreMarca\": \"satiro\"\n    },\n    {\n        \"nombreMarca\": \"scooter\"\n    },\n    {\n        \"nombreMarca\": \"Benotto\"\n    },\n    {\n        \"nombreMarca\": \"GT Bicycles\"\n    },\n    {\n        \"nombreMarca\": \"Propain\"\n    },\n    {\n        \"nombreMarca\": \"mate\"\n    },\n    {\n        \"nombreMarca\": \"Poligon\"\n    },\n    {\n        \"nombreMarca\": \"Volta\"\n    },\n    {\n        \"nombreMarca\": \"Intense\"\n    },\n    {\n        \"nombreMarca\": \"SCOOP\"\n    },\n    {\n        \"nombreMarca\": \"Skyland\"\n    },\n    {\n        \"nombreMarca\": \"Triban\"\n    },\n    {\n        \"nombreMarca\": \"Yeti\"\n    },\n    {\n        \"nombreMarca\": \"silverback\"\n    },\n    {\n        \"nombreMarca\": \"Brabus\"\n    },\n    {\n        \"nombreMarca\": \"Factor\"\n    },\n    {\n        \"nombreMarca\": \"MEGAMO\"\n    },\n    {\n        \"nombreMarca\": \"OZONO\"\n    },\n    {\n        \"nombreMarca\": \"Oxygen\"\n    },\n    {\n        \"nombreMarca\": \"Vairo\"\n    },\n    {\n        \"nombreMarca\": \"Argon 18\"\n    },\n    {\n        \"nombreMarca\": \"Ibis\"\n    },\n    {\n        \"nombreMarca\": \"Lashen\"\n    },\n    {\n        \"nombreMarca\": \"OPALTECH\"\n    },\n    {\n        \"nombreMarca\": \"RODA\"\n    },\n    {\n        \"nombreMarca\": \"Transition\"\n    },\n    {\n        \"nombreMarca\": \"XTS\"\n    },\n    {\n        \"nombreMarca\": \"Enerby\"\n    },\n    {\n        \"nombreMarca\": \"Bontrager\"\n    },\n    {\n        \"nombreMarca\": \"Focus\"\n    },\n    {\n        \"nombreMarca\": \"Mongoose\"\n    },\n    {\n        \"nombreMarca\": \"Phoenix\"\n    },\n    {\n        \"nombreMarca\": \"Sworks\"\n    },\n    {\n        \"nombreMarca\": \"Viking\"\n    },\n    {\n        \"nombreMarca\": \"Mendiz\"\n    },\n    {\n        \"nombreMarca\": \"Yerka\"\n    },\n    {\n        \"nombreMarca\": \"BESATTI\"\n    },\n    {\n        \"nombreMarca\": \"BH\"\n    },\n    {\n        \"nombreMarca\": \"HONEYWHALE\"\n    },\n    {\n        \"nombreMarca\": \"Niner\"\n    },\n    {\n        \"nombreMarca\": \"Orbital\"\n    },\n    {\n        \"nombreMarca\": \"Overtech\"\n    },\n    {\n        \"nombreMarca\": \"Sava\"\n    },\n    {\n        \"nombreMarca\": \"aventon\"\n    },\n    {\n        \"nombreMarca\": \"Firebird\"\n    },\n    {\n        \"nombreMarca\": \"Slp\"\n    },\n    {\n        \"nombreMarca\": \"TopMega\"\n    },\n    {\n        \"nombreMarca\": \"715\"\n    },\n    {\n        \"nombreMarca\": \"Belfort\"\n    },\n    {\n        \"nombreMarca\": \"DEVINCI\"\n    },\n    {\n        \"nombreMarca\": \"Diamondback\"\n    },\n    {\n        \"nombreMarca\": \"Huffy\"\n    },\n    {\n        \"nombreMarca\": \"MONARK\"\n    },\n    {\n        \"nombreMarca\": \"Ohlins\"\n    },\n    {\n        \"nombreMarca\": \"3T\"\n    },\n    {\n        \"nombreMarca\": \"Basso\"\n    },\n    {\n        \"nombreMarca\": \"CALOI\"\n    },\n    {\n        \"nombreMarca\": \"Chop chop\"\n    },\n    {\n        \"nombreMarca\": \"Colnago\"\n    },\n    {\n        \"nombreMarca\": \"GHK\"\n    },\n    {\n        \"nombreMarca\": \"GW\"\n    },\n    {\n        \"nombreMarca\": \"Hernandez\"\n    },\n    {\n        \"nombreMarca\": \"MOUNTAIN GEAR\"\n    },\n    {\n        \"nombreMarca\": \"Mtb\"\n    },\n    {\n        \"nombreMarca\": \"Zion\"\n    },\n    {\n        \"nombreMarca\": \"Zenith\"\n    },\n    {\n        \"nombreMarca\": \"Olmo\"\n    },\n    {\n        \"nombreMarca\": \"Aurora\"\n    },\n    {\n        \"nombreMarca\": \"Absolute\"\n    },\n    {\n        \"nombreMarca\": \"Alfameq\"\n    },\n    {\n        \"nombreMarca\": \"Alpina\"\n    },\n    {\n        \"nombreMarca\": \"Aprilla\"\n    },\n    {\n        \"nombreMarca\": \"Avalon\"\n    },\n    {\n        \"nombreMarca\": \"Avelino\"\n    },\n    {\n        \"nombreMarca\": \"Banshee\"\n    },\n    {\n        \"nombreMarca\": \"BITTA\"\n    },\n    {\n        \"nombreMarca\": \"Dencar\"\n    },\n    {\n        \"nombreMarca\": \"Dynamic\"\n    },\n    {\n        \"nombreMarca\": \"Fiat\"\n    },\n    {\n        \"nombreMarca\": \"Fiorenza\"\n    },\n    {\n        \"nombreMarca\": \"Francel\"\n    },\n    {\n        \"nombreMarca\": \"Futura\"\n    },\n    {\n        \"nombreMarca\": \"Gariotti\"\n    },\n    {\n        \"nombreMarca\": \"GCA\"\n    },\n    {\n        \"nombreMarca\": \"Ghepard\"\n    },\n    {\n        \"nombreMarca\": \"Gravity\"\n    },\n    {\n        \"nombreMarca\": \"Haro\"\n    },\n    {\n        \"nombreMarca\": \"Jamis\"\n    },\n    {\n        \"nombreMarca\": \"Jordan\"\n    },\n    {\n        \"nombreMarca\": \"Kanji\"\n    },\n    {\n        \"nombreMarca\": \"Kany\"\n    },\n    {\n        \"nombreMarca\": \"Kuwara\"\n    },\n    {\n        \"nombreMarca\": \"Lamborghini\"\n    },\n    {\n        \"nombreMarca\": \"Logan\"\n    },\n    {\n        \"nombreMarca\": \"Make\"\n    },\n    {\n        \"nombreMarca\": \"Mazzi\"\n    },\n    {\n        \"nombreMarca\": \"Mecano\"\n    },\n    {\n        \"nombreMarca\": \"Max-You\"\n    },\n    {\n        \"nombreMarca\": \"Member\"\n    },\n    {\n        \"nombreMarca\": \"Mint\"\n    },\n    {\n        \"nombreMarca\": \"Moove\"\n    },\n    {\n        \"nombreMarca\": \"Nordic\"\n    },\n    {\n        \"nombreMarca\": \"NRG\"\n    },\n    {\n        \"nombreMarca\": \"Oxea\"\n    },\n    {\n        \"nombreMarca\": \"Randers\"\n    },\n    {\n        \"nombreMarca\": \"Raptor\"\n    },\n    {\n        \"nombreMarca\": \"RVM\"\n    },\n    {\n        \"nombreMarca\": \"Samurai\"\n    },\n    {\n        \"nombreMarca\": \"Siambretta\"\n    },\n    {\n        \"nombreMarca\": \"Stark\"\n    },\n    {\n        \"nombreMarca\": \"SPY\"\n    },\n    {\n        \"nombreMarca\": \"Skinred\"\n    },\n    {\n        \"nombreMarca\": \"SBK\"\n    },\n    {\n        \"nombreMarca\": \"Sunny\"\n    },\n    {\n        \"nombreMarca\": \"Sunspeed\"\n    },\n    {\n        \"nombreMarca\": \"Shift\"\n    },\n    {\n        \"nombreMarca\": \"Sprint\"\n    },\n    {\n        \"nombreMarca\": \"Shulz\"\n    },\n    {\n        \"nombreMarca\": \"SPX\"\n    },\n    {\n        \"nombreMarca\": \"Teknial\"\n    },\n    {\n        \"nombreMarca\": \"TROMEC\"\n    },\n    {\n        \"nombreMarca\": \"Thunder\"\n    },\n    {\n        \"nombreMarca\": \"Trifox\"\n    },\n    {\n        \"nombreMarca\": \"Panther Pro\"\n    },\n    {\n        \"nombreMarca\": \"PHP\"\n    },\n    {\n        \"nombreMarca\": \"Pro Limit\"\n    },\n    {\n        \"nombreMarca\": \"Peretti\"\n    },\n    {\n        \"nombreMarca\": \"Pilot\"\n    },\n    {\n        \"nombreMarca\": \"Philco\"\n    },\n    {\n        \"nombreMarca\": \"Vital\"\n    },\n    {\n        \"nombreMarca\": \"Wings\"\n    },\n    {\n        \"nombreMarca\": \"Xtreme\"\n    },\n    {\n        \"nombreMarca\": \"Zeppi\"\n    }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/marcas-bicicleta/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "marcas-bicicleta",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteMarca",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/marcas-bicicleta/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "marcas-bicicleta",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "4"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateMarca",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \n    \"nombreMarca\": \"Trek Editado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/marcas-bicicleta/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "marcas-bicicleta",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "12"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "saveModelo",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "    {\n        \"idMarca\": 15,\n        \"nombreModelo\": \"Roubaix S-works\",\n        \"tipo\": \"RUTA\"\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/marcas-bicicleta/:idMarca/modelos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "marcas-bicicleta",
+                ":idMarca",
+                "modelos"
+              ],
+              "variable": [
+                {
+                  "key": "idMarca",
+                  "value": "15"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateModelo",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "    {\n        \"idMarca\": 15,\n        \"nombreModelo\": \"Roubaix S-works EDITADO\",\n        \"tipo\": \"RUTA\"\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/marcas-bicicleta/:idMarca/modelos/:idModelo",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "marcas-bicicleta",
+                ":idMarca",
+                "modelos",
+                ":idModelo"
+              ],
+              "variable": [
+                {
+                  "key": "idMarca",
+                  "value": "15"
+                },
+                {
+                  "key": "idModelo",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteModelo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/marcas-bicicleta/:idMarca/modelos/:idModelo",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "marcas-bicicleta",
+                ":idMarca",
+                "modelos",
+                ":idModelo"
+              ],
+              "variable": [
+                {
+                  "key": "idMarca",
+                  "value": "15"
+                },
+                {
+                  "key": "idModelo",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "buscarGeneral",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/marcas-bicicleta/buscar?query=a",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "marcas-bicicleta",
+                "buscar"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "a"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
