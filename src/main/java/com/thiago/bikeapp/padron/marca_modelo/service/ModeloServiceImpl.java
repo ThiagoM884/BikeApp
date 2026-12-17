@@ -8,6 +8,7 @@ import com.thiago.bikeapp.padron.marca_modelo.repository.MarcaRepository;
 import com.thiago.bikeapp.padron.marca_modelo.repository.ModeloRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -36,9 +37,31 @@ public class ModeloServiceImpl implements IModeloService{
     }
 
     @Override
+    public List<Modelo> saveAllModelos(List<ModeloRequest> modelosRequests) {
+
+        List<Modelo> modelos = new ArrayList<>();
+
+        for(ModeloRequest modeloRequest : modelosRequests) {
+            Marca marcaBuscada = marcaRepository.findById(modeloRequest.getIdMarca()).orElseThrow(
+                    () -> new IllegalArgumentException("No existe la marca con id: " + modeloRequest.getIdMarca())
+            );
+            Modelo aGuardar = modeloMapper.toEntity(modeloRequest);
+            aGuardar.setMarca(marcaBuscada);
+
+            modelos.add(aGuardar);
+        }
+
+        return modeloRepository.saveAll(modelos);
+    }
+
+    @Override
     public List<Modelo> busquedaGeneral(String query) {
 
-        return modeloRepository.search(query);
+        if(query.trim().length() < 2) {
+            return null;
+        }
+
+        return modeloRepository.search(query.trim());
     }
 
     @Override
@@ -67,5 +90,10 @@ public class ModeloServiceImpl implements IModeloService{
     public Modelo buscarPorIdModelo(Long id) {
         return modeloRepository.findById(id).orElseThrow(
                 ()-> new RuntimeException("No se encontro el modelo con id: " + id) );
+    }
+
+    @Override
+    public List<Modelo> obtenerModelosByMarca(Long marcaId) {
+        return  modeloRepository.findAllByMarca_Id(marcaId);
     }
 }

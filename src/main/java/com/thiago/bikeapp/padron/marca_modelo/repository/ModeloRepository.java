@@ -12,9 +12,6 @@ import java.util.List;
 @Repository
 public interface ModeloRepository extends JpaRepository<Modelo, Long> {
 
-    List<Modelo> findModelosByMarca_Id(Long marcaId);
-
-
     @Query("""
     SELECT m
     FROM Modelo m
@@ -27,4 +24,8 @@ public interface ModeloRepository extends JpaRepository<Modelo, Long> {
     LIMIT 15
     """)
     List<Modelo> search(@Param("search") String search);
+
+
+
+    List<Modelo> findAllByMarca_Id(Long marcaId);
 }

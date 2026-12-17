@@ -13,4 +13,8 @@ public interface IModeloService {
 
     Modelo buscarPorIdModelo(Long id);
     List<Modelo> busquedaGeneral(String query);
+    List<Modelo> obtenerModelosByMarca(Long marcaId);
+
+
+    List<Modelo> saveAllModelos(List<ModeloRequest> modelosRequests);
 }

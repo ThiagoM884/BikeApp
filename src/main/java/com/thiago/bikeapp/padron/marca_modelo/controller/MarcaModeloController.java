@@ -61,6 +61,13 @@ public class MarcaModeloController {
     }
 
 
+    @GetMapping("/{idMarca}/modelos")
+    public ResponseEntity<List<ModeloResponse>> getAllModelosByMarca(@PathVariable Long idMarca) {
+        List<Modelo> modelos = modeloService.obtenerModelosByMarca(idMarca);
+
+        return new ResponseEntity<>(modeloMapper.toDtoResponseList(modelos), HttpStatus.OK);
+
+    }
 
     @GetMapping("/buscar")
     public ResponseEntity<List<ModeloResponse>> searchModelos(@RequestParam String query) {
@@ -81,7 +88,13 @@ public class MarcaModeloController {
         return new ResponseEntity<>(modeloMapper.toDtoResponse(modeloGuardado),HttpStatus.CREATED);
     }
 
-    // TODO:  Agregar ENDPOINT GET (/{id}/modelos) -> MIRAR REPOSITORY
+    @PostMapping("/modelos/all")
+    public ResponseEntity<List<ModeloResponse>> saveAllModelos(@Valid @RequestBody List<ModeloRequest> modeloRequests) {
+        List<Modelo> modelos = modeloService.saveAllModelos(modeloRequests);
+
+        return new ResponseEntity<>(modeloMapper.toDtoResponseList(modelos), HttpStatus.CREATED);
+    }
+
 
     @PutMapping("/{id}/modelos/{idModelo}")
     public ResponseEntity<ModeloResponse> updateModelo(@PathVariable(required = true) Long id,

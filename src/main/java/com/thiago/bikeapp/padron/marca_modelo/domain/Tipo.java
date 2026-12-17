@@ -7,5 +7,7 @@ public enum Tipo {
     BMX,
     URBANA,
     ELECTRICA,
+    TRIATLON,
+    STUNT,
     OTRO
 }

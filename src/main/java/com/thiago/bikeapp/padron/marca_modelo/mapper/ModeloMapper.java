@@ -20,6 +20,12 @@ public interface ModeloMapper {
 
 
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "vecesUsado", ignore = true)
+    @Mapping(target = "marca", ignore = true)
+    @Mapping(target = "tipo", source = "tipo")
+    List<Modelo> toEntityList(List<ModeloRequest> modeloRequests);
+
     @Mapping(target = "nombreCompleto",
         expression = "java(modelo.getMarca().getNombreMarca() + \" \" + modelo.getNombreModelo())")
     @Mapping(target = "nombreMarca", source = "marca.nombreMarca")
