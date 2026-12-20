@@ -7,13 +7,15 @@ import java.util.List;
 
 public interface IBicicletaService {
 
-    List<Bicicleta> getAllBicicletas();
-    List<Bicicleta> buscarPorId(Long idBicicleta);
+    List<Bicicleta> obtenerBicicletas(String numeroSerie);
+
+    List<Bicicleta> getAllBicicletasByCliente(Long idCliente);
+    Bicicleta buscarPorId(Long idCliente, Long idBicicleta);
 
 
     Bicicleta saveBicicleta(Long idCliente, BicicletaRequest bicicletaRequest);
     Bicicleta updateBicicleta(Long idCliente, Long idBicicleta, BicicletaRequest bicicletaRequest);
 
-    void deleteBicicleta(Long idBicicleta);
+    void deleteBicicleta(Long idCliente, Long idBicicleta);
 
 }

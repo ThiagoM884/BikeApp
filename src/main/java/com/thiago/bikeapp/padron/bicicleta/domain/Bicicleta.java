@@ -21,20 +21,8 @@ public class Bicicleta {
     @Column(name = "anio")
     private Integer anio;
 
-    @Column(name = "tipo_freno", length = 50)
-    private String tipoFreno;
-
-    @Column(name = "relacion", length = 20)
-    private String relacionCambio;
-
-    @Column(name = "marca_transmision", length = 50)
-    private String marcaTransmision;
-
-    @Column(name = "modelo_transmision", length = 50)
-    private String modeloTransmision;
-
-    @Column(name = "suspension", length = 20)
-    private String suspension;
+    @Column(name = "material_cuadro", length = 20)
+    private String materialCuadro;
 
     @ManyToOne
     @JoinColumn(name = "id_cliente",
@@ -56,15 +44,11 @@ public class Bicicleta {
 
     public Bicicleta() {};
 
-    public Bicicleta(Long id, String numeroSerie, Integer anio, String tipoFreno, String relacionCambio, String marcaTransmision, String modeloTransmision, String suspension, Cliente cliente, Modelo modelo, Rodado rodado, Talle talla) {
+    public Bicicleta(Long id, String numeroSerie, Integer anio, String materialCuadro, Cliente cliente, Modelo modelo, Rodado rodado, Talle talla) {
         this.id = id;
         this.numeroSerie = numeroSerie;
         this.anio = anio;
-        this.tipoFreno = tipoFreno;
-        this.relacionCambio = relacionCambio;
-        this.marcaTransmision = marcaTransmision;
-        this.modeloTransmision = modeloTransmision;
-        this.suspension = suspension;
+        this.materialCuadro = materialCuadro;
         this.cliente = cliente;
         this.modelo = modelo;
         this.rodado = rodado;
@@ -87,28 +71,20 @@ public class Bicicleta {
         this.numeroSerie = numeroSerie;
     }
 
-    public Rodado getRodado() {
-        return rodado;
-    }
-
-    public void setRodado(Rodado rodado) {
-        this.rodado = rodado;
-    }
-
-    public Talle getTalla() {
-        return talla;
-    }
-
-    public void setTalla(Talle talla) {
-        this.talla = talla;
-    }
-
     public Integer getAnio() {
         return anio;
     }
 
     public void setAnio(Integer anio) {
         this.anio = anio;
+    }
+
+    public String getMaterialCuadro() {
+        return materialCuadro;
+    }
+
+    public void setMaterialCuadro(String materialCuadro) {
+        this.materialCuadro = materialCuadro;
     }
 
     public Cliente getCliente() {
@@ -127,57 +103,29 @@ public class Bicicleta {
         this.modelo = modelo;
     }
 
-    public String getTipoFreno() {
-        return tipoFreno;
+    public Rodado getRodado() {
+        return rodado;
     }
 
-    public void setTipoFreno(String tipoFreno) {
-        this.tipoFreno = tipoFreno;
+    public void setRodado(Rodado rodado) {
+        this.rodado = rodado;
     }
 
-    public String getRelacionCambio() {
-        return relacionCambio;
+    public Talle getTalla() {
+        return talla;
     }
 
-    public void setRelacionCambio(String relacionCambio) {
-        this.relacionCambio = relacionCambio;
-    }
-
-    public String getMarcaTransmision() {
-        return marcaTransmision;
-    }
-
-    public void setMarcaTransmision(String marcaTransmision) {
-        this.marcaTransmision = marcaTransmision;
-    }
-
-    public String getModeloTransmision() {
-        return modeloTransmision;
-    }
-
-    public void setModeloTransmision(String modeloTransmision) {
-        this.modeloTransmision = modeloTransmision;
-    }
-
-    public String getSuspension() {
-        return suspension;
-    }
-
-    public void setSuspension(String suspension) {
-        this.suspension = suspension;
+    public void setTalla(Talle talla) {
+        this.talla = talla;
     }
 
     @Override
     public String toString() {
         return "Bicicleta{" +
-                "suspension='" + suspension + '\'' +
-                ", modeloTransmision='" + modeloTransmision + '\'' +
-                ", marcaTransmision='" + marcaTransmision + '\'' +
-                ", relacionCambio='" + relacionCambio + '\'' +
-                ", tipoFreno='" + tipoFreno + '\'' +
-                ", anio=" + anio +
+                "id=" + id +
                 ", numeroSerie='" + numeroSerie + '\'' +
-                ", id=" + id +
+                ", anio=" + anio +
+                ", materialCuadro='" + materialCuadro + '\'' +
                 '}';
     }
 }

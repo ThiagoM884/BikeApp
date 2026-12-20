@@ -1,6 +1,11 @@
 package com.thiago.bikeapp.padron.cliente.controller;
 
 
+import com.thiago.bikeapp.padron.bicicleta.domain.Bicicleta;
+import com.thiago.bikeapp.padron.bicicleta.dto.BicicletaRequest;
+import com.thiago.bikeapp.padron.bicicleta.dto.BicicletaResponse;
+import com.thiago.bikeapp.padron.bicicleta.mapper.BicicletaMapper;
+import com.thiago.bikeapp.padron.bicicleta.service.IBicicletaService;
 import com.thiago.bikeapp.padron.cliente.domain.Cliente;
 import com.thiago.bikeapp.padron.cliente.dto.ClienteRequest;
 import com.thiago.bikeapp.padron.cliente.dto.ClienteResponse;
@@ -22,11 +27,14 @@ public class ClienteController {
 
     private final IClienteService clienteService;
     private final ClienteMapper clienteMapper;
+    private final IBicicletaService bicicletaService;
+    private final BicicletaMapper bicicletaMapper;
 
-
-    public ClienteController(IClienteService clienteService, ClienteMapper clienteMapper) {
+    public ClienteController(IClienteService clienteService, ClienteMapper clienteMapper, IBicicletaService bicicletaService, BicicletaMapper bicicletaMapper) {
         this.clienteService = clienteService;
         this.clienteMapper = clienteMapper;
+        this.bicicletaService = bicicletaService;
+        this.bicicletaMapper = bicicletaMapper;
     }
 
     @GetMapping
@@ -65,6 +73,51 @@ public class ClienteController {
         this.clienteService.deleteCliente(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+
+    @GetMapping("/{idCliente}/bicicletas")
+    public ResponseEntity<List<BicicletaResponse>> getAllBicicletasByCliente(@PathVariable Long idCliente) {
+        List<Bicicleta> bicicletas = bicicletaService.getAllBicicletasByCliente(idCliente);
+
+        return new ResponseEntity<>(
+                bicicletaMapper.toDtoBicicletaList(bicicletas),
+                HttpStatus.OK
+        );
+    }
+
+    @PostMapping("/{idCliente}/bicicletas")
+    public ResponseEntity<BicicletaResponse> saveBicicleta(@PathVariable Long idCliente,
+                                                                    @Valid @RequestBody BicicletaRequest bicicletaRequest){
+
+        Bicicleta bicicletaGuardada = bicicletaService.saveBicicleta(idCliente, bicicletaRequest);
+
+        return new ResponseEntity<>(
+                bicicletaMapper.toDtoResponse(bicicletaGuardada),
+                HttpStatus.CREATED
+        );
+    }
+
+    @PutMapping("/{idCliente}/bicicletas/{idBicicleta}")
+    public ResponseEntity<BicicletaResponse> updateBicicleta(@PathVariable Long idCliente,
+                                                             @PathVariable Long idBicicleta,
+                                                             @Valid @RequestBody BicicletaRequest bicicletaRequest){
+        Bicicleta bicicletaActualizada = bicicletaService.updateBicicleta(idCliente, idBicicleta, bicicletaRequest);
+
+        return new ResponseEntity<>(
+                bicicletaMapper.toDtoResponse(bicicletaActualizada),
+                HttpStatus.OK
+        );
+    }
+
+    @DeleteMapping("/{idCliente}/bicicletas/{idBicicleta}")
+    public ResponseEntity<Void> deleteBicicleta(@PathVariable Long idCliente,
+                                                @PathVariable Long idBicicleta){
+        bicicletaService.deleteBicicleta(idCliente, idBicicleta);
+
+        return ResponseEntity
+                .noContent()
+                .build();
     }
 
 }
