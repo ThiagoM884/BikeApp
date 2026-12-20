@@ -1,8 +1,10 @@
 package com.thiago.bikeapp.padron.cliente.domain;
 
+import com.thiago.bikeapp.padron.bicicleta.domain.Bicicleta;
 import jakarta.persistence.*;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -34,8 +36,10 @@ public class Cliente {
     @Column(name = "descripcion", length = 255)
     private String descripcion;
 
+    @OneToMany(mappedBy = "cliente")
+    private Set<Bicicleta> bicicletas = new HashSet<>();
 
-    public Cliente(Long id, String telefono, String nombre, String dni, String email, String direccion, boolean estado, String descripcion) {
+    public Cliente(Long id, String telefono, String nombre, String dni, String email, String direccion, boolean estado, String descripcion, Set<Bicicleta> bicicletas) {
         this.id = id;
         this.telefono = telefono;
         this.nombre = nombre;
@@ -44,10 +48,10 @@ public class Cliente {
         this.direccion = direccion;
         this.estado = estado;
         this.descripcion = descripcion;
+        this.bicicletas = bicicletas;
     }
 
-    public Cliente() {
-    }
+    public Cliente() {};
 
     public Long getId() {
         return id;
@@ -113,6 +117,14 @@ public class Cliente {
         this.descripcion = descripcion;
     }
 
+    public Set<Bicicleta> getBicicletas() {
+        return bicicletas;
+    }
+
+    public void agregarBicicleta(Bicicleta bicicleta) {
+        this.bicicletas.add(bicicleta);
+        bicicleta.setCliente(this);
+    }
 
     @Override
     public String toString() {

@@ -7,8 +7,8 @@ import java.util.List;
 
 public interface IModeloService {
 
-    Modelo saveModelo(ModeloRequest modeloRequest);
-    Modelo updateModelo(ModeloRequest modeloRequest, Long idModelo);
+    Modelo saveModelo(Long idMarca, ModeloRequest modeloRequest);
+    Modelo updateModelo(Long idMarca, ModeloRequest modeloRequest, Long idModelo);
     void deleteModelo(Long idModelo);
 
     Modelo buscarPorIdModelo(Long id);
@@ -16,5 +16,5 @@ public interface IModeloService {
     List<Modelo> obtenerModelosByMarca(Long marcaId);
 
 
-    List<Modelo> saveAllModelos(List<ModeloRequest> modelosRequests);
+    List<Modelo> saveAllModelos(Long idMarca, List<ModeloRequest> modelosRequests);
 }

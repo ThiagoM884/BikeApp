@@ -78,31 +78,30 @@ public class MarcaModeloController {
     }
 
 
-    @PostMapping("/{id}/modelos")
-    public ResponseEntity<ModeloResponse> saveModelo(@PathVariable(required = true) Long id,
+    @PostMapping("/{idMarca}/modelos")
+    public ResponseEntity<ModeloResponse> saveModelo(@PathVariable(required = true) Long idMarca,
                                                     @Valid @RequestBody ModeloRequest modeloRequest) {
 
-        modeloRequest.setIdMarca(id);
-        Modelo modeloGuardado = modeloService.saveModelo(modeloRequest);
+        Modelo modeloGuardado = modeloService.saveModelo(idMarca, modeloRequest);
 
         return new ResponseEntity<>(modeloMapper.toDtoResponse(modeloGuardado),HttpStatus.CREATED);
     }
 
-    @PostMapping("/modelos/all")
-    public ResponseEntity<List<ModeloResponse>> saveAllModelos(@Valid @RequestBody List<ModeloRequest> modeloRequests) {
-        List<Modelo> modelos = modeloService.saveAllModelos(modeloRequests);
+    @PostMapping("/{idMarca}/modelos/all")
+    public ResponseEntity<List<ModeloResponse>> saveAllModelos(@PathVariable Long idMarca,
+                                                               @Valid @RequestBody List<ModeloRequest> modeloRequests) {
+        List<Modelo> modelos = modeloService.saveAllModelos(idMarca, modeloRequests);
 
         return new ResponseEntity<>(modeloMapper.toDtoResponseList(modelos), HttpStatus.CREATED);
     }
 
 
-    @PutMapping("/{id}/modelos/{idModelo}")
-    public ResponseEntity<ModeloResponse> updateModelo(@PathVariable(required = true) Long id,
+    @PutMapping("/{idMarca}/modelos/{idModelo}")
+    public ResponseEntity<ModeloResponse> updateModelo(@PathVariable(required = true) Long idMarca,
                                                        @PathVariable(required = true) Long idModelo,
                                                        @Valid @RequestBody ModeloRequest modeloRequest) {
 
-        modeloRequest.setIdMarca(id);
-        Modelo modeloActualizado = modeloService.updateModelo(modeloRequest, idModelo);
+        Modelo modeloActualizado = modeloService.updateModelo(idMarca, modeloRequest, idModelo);
 
         return new ResponseEntity<>(modeloMapper.toDtoResponse(modeloActualizado),HttpStatus.OK);
     }

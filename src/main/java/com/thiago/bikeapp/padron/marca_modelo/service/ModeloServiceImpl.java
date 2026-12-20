@@ -25,9 +25,9 @@ public class ModeloServiceImpl implements IModeloService{
     }
 
     @Override
-    public Modelo saveModelo(ModeloRequest modeloRequest) {
-        Marca marcaBuscada = marcaRepository.findById(modeloRequest.getIdMarca()).orElseThrow(
-                () -> new IllegalArgumentException("No existe la marca con id: " + modeloRequest.getIdMarca())
+    public Modelo saveModelo(Long idMarca, ModeloRequest modeloRequest) {
+        Marca marcaBuscada = marcaRepository.findById(idMarca).orElseThrow(
+                () -> new IllegalArgumentException("No existe la marca con id: " + idMarca)
         );
 
         Modelo aGuardar = modeloMapper.toEntity(modeloRequest);
@@ -37,14 +37,14 @@ public class ModeloServiceImpl implements IModeloService{
     }
 
     @Override
-    public List<Modelo> saveAllModelos(List<ModeloRequest> modelosRequests) {
+    public List<Modelo> saveAllModelos(Long idMarca, List<ModeloRequest> modelosRequests) {
+        Marca marcaBuscada = marcaRepository.findById(idMarca).orElseThrow(
+                () -> new IllegalArgumentException("No existe la marca con id: " + idMarca)
+        );
 
         List<Modelo> modelos = new ArrayList<>();
 
         for(ModeloRequest modeloRequest : modelosRequests) {
-            Marca marcaBuscada = marcaRepository.findById(modeloRequest.getIdMarca()).orElseThrow(
-                    () -> new IllegalArgumentException("No existe la marca con id: " + modeloRequest.getIdMarca())
-            );
             Modelo aGuardar = modeloMapper.toEntity(modeloRequest);
             aGuardar.setMarca(marcaBuscada);
 
@@ -65,10 +65,10 @@ public class ModeloServiceImpl implements IModeloService{
     }
 
     @Override
-    public Modelo updateModelo(ModeloRequest modeloRequest, Long idModelo) {
+    public Modelo updateModelo(Long idMarca, ModeloRequest modeloRequest, Long idModelo) {
         Modelo modeloBuscado = this.buscarPorIdModelo(idModelo);
-        Marca marcaBuscada = this.marcaRepository.findById(modeloRequest.getIdMarca()).orElseThrow(
-                () -> new IllegalArgumentException("No existe la marca con id: " + modeloRequest.getIdMarca())
+        Marca marcaBuscada = this.marcaRepository.findById(idMarca).orElseThrow(
+                () -> new IllegalArgumentException("No existe la marca con id: " + idMarca)
         );
 
         modeloMapper.updateModeloFromDtoRequest(modeloRequest, modeloBuscado);

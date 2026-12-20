@@ -21,6 +21,7 @@ public interface ModeloRepository extends JpaRepository<Modelo, Long> {
                 CONCAT(marca.nombreMarca, ' '),
                  m.nombreModelo)
           )LIKE LOWER (CONCAT('%', :search, '%'))
+    ORDER BY m.nombreModelo
     LIMIT 15
     """)
     List<Modelo> search(@Param("search") String search);
