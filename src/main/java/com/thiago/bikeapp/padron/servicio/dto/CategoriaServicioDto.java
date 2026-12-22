@@ -2,6 +2,7 @@ package com.thiago.bikeapp.padron.servicio.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public class CategoriaServicioDto {
 
@@ -13,6 +14,8 @@ public class CategoriaServicioDto {
 
 
     private String descripcion;
+
+    @NotNull(message = "El estado de la categoria es obligatorio. ")
     private Boolean activo;
 
     public CategoriaServicioDto(Long id, String nombre, String descripcion, Boolean activo) {
