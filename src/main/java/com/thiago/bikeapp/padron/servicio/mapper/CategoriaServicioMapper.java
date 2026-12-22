@@ -17,7 +17,7 @@ public interface CategoriaServicioMapper {
 
     CategoriaServicioDto toDtoResponse(CategoriaServicio categoriaServicio);
 
-    List<CategoriaServicioDto> toDtoResponseList(CategoriaServicio categoriaServicio);
+    List<CategoriaServicioDto> toDtoResponseList(List<CategoriaServicio> categoriaServicioList);
 
     @Mapping(target = "id", ignore = true)
     void updateCategoriaServicioFromDto(CategoriaServicioDto categoriaRequest, @MappingTarget CategoriaServicio categoriaServicio);
