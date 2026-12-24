@@ -31,15 +31,12 @@ public class Cliente {
     private String direccion;
 
     @Column(name = "estado", nullable = false)
-    private boolean estado;
+    private Boolean estado = true;
 
     @Column(name = "descripcion", length = 255)
     private String descripcion;
 
-    @OneToMany(mappedBy = "cliente")
-    private Set<Bicicleta> bicicletas = new HashSet<>();
-
-    public Cliente(Long id, String telefono, String nombre, String dni, String email, String direccion, boolean estado, String descripcion, Set<Bicicleta> bicicletas) {
+    public Cliente(Long id, String telefono, String nombre, String dni, String email, String direccion, Boolean estado, String descripcion) {
         this.id = id;
         this.telefono = telefono;
         this.nombre = nombre;
@@ -48,7 +45,6 @@ public class Cliente {
         this.direccion = direccion;
         this.estado = estado;
         this.descripcion = descripcion;
-        this.bicicletas = bicicletas;
     }
 
     public Cliente() {};
@@ -101,11 +97,11 @@ public class Cliente {
         this.direccion = direccion;
     }
 
-    public boolean isEstado() {
+    public Boolean isEstado() {
         return estado;
     }
 
-    public void setEstado(boolean estado) {
+    public void setEstado(Boolean estado) {
         this.estado = estado;
     }
 
@@ -117,14 +113,6 @@ public class Cliente {
         this.descripcion = descripcion;
     }
 
-    public Set<Bicicleta> getBicicletas() {
-        return bicicletas;
-    }
-
-    public void agregarBicicleta(Bicicleta bicicleta) {
-        this.bicicletas.add(bicicleta);
-        bicicleta.setCliente(this);
-    }
 
     @Override
     public String toString() {

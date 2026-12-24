@@ -10,9 +10,10 @@ import org.springframework.data.domain.Pageable;
 
 public interface IClienteService {
 
-    Page<ClienteResponse> getAllClientes(String q, Pageable page);
+    Page<ClienteResponse> getAllClientes(String q, Pageable page, Boolean estado);
     Cliente getClienteById(Long id);
     Cliente saveCliente(ClienteRequest clienteRequest);
     Cliente updateCliente(ClienteRequest clienteRequest, Long id);
     void deleteCliente(Long id);
+    Cliente activarCliente(Long id);
 }

@@ -24,22 +24,21 @@ public class ClienteServiceImpl implements IClienteService {
     }
 
     @Override
-    public Page<ClienteResponse> getAllClientes(String q, Pageable page) {
+    public Page<ClienteResponse> getAllClientes(String q, Pageable page, Boolean estado) {
 
         /* Utilizamos page para poder hacer paginaciones con filtros de búsqueda "q" */
         Page<Cliente> clientesPage;
 
-        if (q != null && !q.trim().isEmpty()) {
-
-            clientesPage = clienteRepository.getAll(q,page);
-        } else {
-            clientesPage = clienteRepository.findAll(page);
-        }
+        clientesPage = clienteRepository.getAll(q, page, estado);
 
         List<ClienteResponse> clientesResponse = clientesPage.get().map(clienteMapper::toDto).toList();
 
 
-        return new PageImpl<>(clientesResponse, page, clientesPage.getTotalElements());
+        return new PageImpl<>(
+                clientesResponse,
+                page,
+                clientesPage.getTotalElements()
+        );
     }
 
 
@@ -73,7 +72,20 @@ public class ClienteServiceImpl implements IClienteService {
     @Override
     public void deleteCliente(Long id) {
 
-        Cliente cliente = this.getClienteById(id);
-        this.clienteRepository.delete(cliente);
+        Cliente clienteDesactivado = this.getClienteById(id);
+        clienteDesactivado.setEstado(false);
+        clienteRepository.save(clienteDesactivado);
+    }
+
+    @Override
+    public Cliente activarCliente(Long id) {
+        Cliente clienteActivar = this.getClienteById(id);
+
+        if(clienteActivar.isEstado()) {
+            throw new RuntimeException("El cliente ya se encuentra activado.");
+        }
+
+        clienteActivar.setEstado(true);
+        return clienteRepository.save(clienteActivar);
     }
 }
