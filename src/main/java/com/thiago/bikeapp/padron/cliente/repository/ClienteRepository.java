@@ -37,12 +37,12 @@ public interface ClienteRepository extends JpaRepository<Cliente,Long> {
     SELECT c
     FROM Cliente c
     WHERE (
-        :q IS NULL
-        OR LOWER(c.nombre) LIKE LOWER(CONCAT('%', :q, '%'))
+        LOWER(c.nombre) LIKE LOWER(CONCAT('%', :q, '%'))
         OR c.dni LIKE CONCAT('%', :q, '%')
         OR LOWER(c.email) LIKE LOWER(CONCAT('%', :q, '%'))
         OR c.telefono LIKE CONCAT('%', :q, '%')
-        )
+        OR :q IS NULL
+        ) AND c.estado = :e
     """)
-    Page<Cliente> getAll(@Param("q") String q, Pageable pageable);
+    Page<Cliente> getAll(@Param("q") String q, Pageable pageable, @Param("e") Boolean estado);
 }

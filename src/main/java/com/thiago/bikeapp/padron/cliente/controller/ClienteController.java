@@ -39,10 +39,11 @@ public class ClienteController {
 
     @GetMapping
     public ResponseEntity<Page<ClienteResponse>> getAllClientes(@PageableDefault(page = 0, size = 10, sort = "nombre") Pageable page,
-                                                                @RequestParam(name = "q", required = false) String q){
+                                                                @RequestParam(name = "q", required = false) String q,
+                                                                @RequestParam(name="activo", required = false, defaultValue = "true") Boolean activo){
 
         /* q refiere al filtro de búsqueda general */
-        Page<ClienteResponse> pageClientes = this.clienteService.getAllClientes(q,page);
+        Page<ClienteResponse> pageClientes = this.clienteService.getAllClientes(q,page, activo);
         return new ResponseEntity<>(pageClientes, HttpStatus.OK);
     }
 
@@ -73,6 +74,16 @@ public class ClienteController {
         this.clienteService.deleteCliente(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/activar")
+    public ResponseEntity<ClienteResponse> activarCliente(@PathVariable Long id) {
+        Cliente clienteActivado = clienteService.activarCliente(id);
+
+        return new ResponseEntity<>(
+                clienteMapper.toDto(clienteActivado),
+                HttpStatus.OK
+        );
     }
 
 

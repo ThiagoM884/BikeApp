@@ -29,14 +29,14 @@ public class ClienteRequest {
     private String direccion;
 
     @NotNull(message = "El estado es obligatorio")
-    private boolean estado;
+    private Boolean estado;
 
     @Size(min = 0, max = 255, message = "La descripción no puede contener más de 255 carácteres.")
     private String descripcion;
 
     public ClienteRequest(){}
 
-    public ClienteRequest(String telefono, String nombre, String dni, String email, String direccion, boolean estado, String descripcion ) {
+    public ClienteRequest(String telefono, String nombre, String dni, String email, String direccion, Boolean estado, String descripcion ) {
         this.telefono = telefono;
         this.nombre = nombre;
         this.dni = dni;
@@ -86,11 +86,11 @@ public class ClienteRequest {
         this.direccion = direccion;
     }
 
-    public boolean isEstado() {
+    public Boolean isEstado() {
         return estado;
     }
 
-    public void setEstado(boolean estado) {
+    public void setEstado(Boolean estado) {
         this.estado = estado;
     }
 

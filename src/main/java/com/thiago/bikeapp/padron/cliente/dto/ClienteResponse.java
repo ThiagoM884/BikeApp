@@ -9,11 +9,11 @@ public class ClienteResponse {
     private String dni;
     private String email;
     private String direccion;
-    private boolean estado;
+    private Boolean estado;
     private String descripcion;
 
     public ClienteResponse(){}
-    public ClienteResponse(Long id, String telefono, String nombre, String dni, String email, String direccion, boolean estado, String descripcion) {
+    public ClienteResponse(Long id, String telefono, String nombre, String dni, String email, String direccion, Boolean estado, String descripcion) {
         this.id = id;
         this.telefono = telefono;
         this.nombre = nombre;
@@ -72,11 +72,11 @@ public class ClienteResponse {
         this.direccion = direccion;
     }
 
-    public boolean isEstado() {
+    public Boolean isEstado() {
         return estado;
     }
 
-    public void setEstado(boolean estado) {
+    public void setEstado(Boolean estado) {
         this.estado = estado;
     }
 
