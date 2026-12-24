@@ -10,6 +10,8 @@ import java.math.BigDecimal;
 
 public class ServicioRequest {
 
+    @NotNull(message = "La categoria es obligatoria")
+    private Long idCategoria;
 
     @NotBlank(message = "El nombre del servicio no puede estar vacío.")
     @Size(min = 2, max = 255, message = "El nombre del servicio debe contener entre 2 y 255 carácteres.")
@@ -28,11 +30,20 @@ public class ServicioRequest {
     @NotNull(message = "El estado del servicio es obligatorio. ")
     private Boolean activo;
 
-    public ServicioRequest(String nombre, String codigo, BigDecimal precio, Boolean activo) {
+    public ServicioRequest(Long idCategoria, String nombre, String codigo, BigDecimal precio, Boolean activo) {
+        this.idCategoria = idCategoria;
         this.nombre = nombre;
         this.codigo = codigo;
         this.precio = precio;
         this.activo = activo;
+    }
+
+    public Long getIdCategoria() {
+        return idCategoria;
+    }
+
+    public void setIdCategoria(Long idCategoria) {
+        this.idCategoria = idCategoria;
     }
 
     public String getNombre() {

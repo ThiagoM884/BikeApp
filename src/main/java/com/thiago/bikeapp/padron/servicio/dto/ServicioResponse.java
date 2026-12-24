@@ -9,15 +9,15 @@ public class ServicioResponse {
     private String nombre;
     private String codigo;
     private BigDecimal precio;
-    private Boolean estado;
+    private Boolean activo;
 
-    public ServicioResponse(Long id, String categoria, String nombre, String codigo, BigDecimal precio, Boolean estado) {
+    public ServicioResponse(Long id, String categoria, String nombre, String codigo, BigDecimal precio, Boolean activo) {
         this.id = id;
         this.categoria = categoria;
         this.nombre = nombre;
         this.codigo = codigo;
         this.precio = precio;
-        this.estado = estado;
+        this.activo = activo;
     }
 
     public Long getId() {
@@ -60,11 +60,11 @@ public class ServicioResponse {
         this.precio = precio;
     }
 
-    public Boolean getEstado() {
-        return estado;
+    public Boolean getActivo() {
+        return activo;
     }
 
-    public void setEstado(Boolean estado) {
-        this.estado = estado;
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
     }
 }
