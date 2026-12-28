@@ -13,6 +13,10 @@ public class ServicioRequest {
     @NotNull(message = "La categoria es obligatoria")
     private Long idCategoria;
 
+    @NotNull(message = "La alicuota es requerida")
+    private Long idAlicuota;
+
+
     @NotBlank(message = "El nombre del servicio no puede estar vacío.")
     @Size(min = 2, max = 255, message = "El nombre del servicio debe contener entre 2 y 255 carácteres.")
     private String nombre;
@@ -30,8 +34,9 @@ public class ServicioRequest {
     @NotNull(message = "El estado del servicio es obligatorio. ")
     private Boolean activo;
 
-    public ServicioRequest(Long idCategoria, String nombre, String codigo, BigDecimal precio, Boolean activo) {
+    public ServicioRequest(Long idCategoria, Long idAlicuota, String nombre, String codigo, BigDecimal precio, Boolean activo) {
         this.idCategoria = idCategoria;
+        this.idAlicuota = idAlicuota;
         this.nombre = nombre;
         this.codigo = codigo;
         this.precio = precio;
@@ -76,6 +81,14 @@ public class ServicioRequest {
 
     public void setActivo(Boolean activo) {
         this.activo = activo;
+    }
+
+    public Long getIdAlicuota() {
+        return idAlicuota;
+    }
+
+    public void setIdAlicuota(Long idAlicuota) {
+        this.idAlicuota = idAlicuota;
     }
 }
 

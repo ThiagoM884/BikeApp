@@ -15,19 +15,23 @@ public interface ServicioMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "categoriaServicio", ignore = true)
+    @Mapping(target = "alicuota", ignore = true)
     Servicio toEntity(ServicioRequest servicioRequest);
 
 
     @Mapping(target = "categoria", source = "categoriaServicio.nombre")
+    @Mapping(target = "iva", source = "alicuota.porcentaje")
     ServicioResponse toDtoResponse(Servicio servicio);
 
 
     @Mapping(target = "categoria", source = "categoriaServicio.nombre")
+    @Mapping(target = "iva", source = "alicuota.porcentaje")
     List<ServicioResponse> toDtoResponseList(List<Servicio> servicios);
 
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "categoriaServicio", ignore = true)
+    @Mapping(target = "alicuota", ignore = true)
     void updateFromDtoServicio(ServicioRequest servicioRequest, @MappingTarget Servicio servicio);
 
 }

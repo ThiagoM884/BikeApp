@@ -1,6 +1,7 @@
 package com.thiago.bikeapp.padron.servicio.domain;
 
 
+import com.thiago.bikeapp.padron.alicuota.domain.Alicuota;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -29,15 +30,21 @@ public class Servicio {
     @JoinColumn(name = "id_categoria_serv", nullable = false)
     private CategoriaServicio categoriaServicio;
 
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_alicuota_iva", nullable = false)
+    private Alicuota alicuota;
+
     public Servicio(){}
 
-    public Servicio(Long id, String nombre, String codigo, BigDecimal precio, Boolean activo, CategoriaServicio categoriaServicio) {
-        this.id = id;
-        this.nombre = nombre;
-        this.codigo = codigo;
-        this.precio = precio;
-        this.activo = activo;
+    public Servicio(Alicuota alicuota, CategoriaServicio categoriaServicio, Boolean activo, BigDecimal precio, String codigo, String nombre, Long id) {
+        this.alicuota = alicuota;
         this.categoriaServicio = categoriaServicio;
+        this.activo = activo;
+        this.precio = precio;
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.id = id;
     }
 
     public Long getId() {
@@ -86,5 +93,13 @@ public class Servicio {
 
     public void setCategoriaServicio(CategoriaServicio categoriaServicio) {
         this.categoriaServicio = categoriaServicio;
+    }
+
+    public Alicuota getAlicuota() {
+        return alicuota;
+    }
+
+    public void setAlicuota(Alicuota alicuota) {
+        this.alicuota = alicuota;
     }
 }

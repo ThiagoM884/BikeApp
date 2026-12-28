@@ -1,5 +1,7 @@
 package com.thiago.bikeapp.padron.servicio.service;
 
+import com.thiago.bikeapp.padron.alicuota.domain.Alicuota;
+import com.thiago.bikeapp.padron.alicuota.service.IAlicuotaService;
 import com.thiago.bikeapp.padron.servicio.domain.CategoriaServicio;
 import com.thiago.bikeapp.padron.servicio.domain.Servicio;
 import com.thiago.bikeapp.padron.servicio.dto.ServicioRequest;
@@ -16,14 +18,16 @@ import java.util.List;
 @Service
 public class ServicioServiceImpl implements IServicioService {
 
+    private final IAlicuotaService alicuotaService;
     private final ICategoriaServicioService categoriaServicioService;
     private final ServicioRepository servicioRepository;
     private final ServicioMapper servicioMapper;
 
-    public ServicioServiceImpl(ServicioMapper servicioMapper, ServicioRepository servicioRepository, ICategoriaServicioService categoriaServicioService) {
-        this.servicioMapper = servicioMapper;
-        this.servicioRepository = servicioRepository;
+    public ServicioServiceImpl(IAlicuotaService alicuotaService, ICategoriaServicioService categoriaServicioService, ServicioRepository servicioRepository, ServicioMapper servicioMapper) {
+        this.alicuotaService = alicuotaService;
         this.categoriaServicioService = categoriaServicioService;
+        this.servicioRepository = servicioRepository;
+        this.servicioMapper = servicioMapper;
     }
 
     @Override
@@ -60,6 +64,7 @@ public class ServicioServiceImpl implements IServicioService {
     @Override
     public Servicio saveServicio( ServicioRequest servicioRequest) {
         CategoriaServicio categoriaServicio = categoriaServicioService.findById(servicioRequest.getIdCategoria());
+        Alicuota alicuota = alicuotaService.findById(servicioRequest.getIdAlicuota());
 
         Servicio aGuardar = servicioMapper.toEntity(servicioRequest);
         aGuardar.setCategoriaServicio(categoriaServicio);
@@ -70,6 +75,8 @@ public class ServicioServiceImpl implements IServicioService {
     @Override
     public Servicio updateServicio(Long idServicio, ServicioRequest servicioRequest) {
         CategoriaServicio categoriaServicio = categoriaServicioService.findById(servicioRequest.getIdCategoria());
+        Alicuota alicuota = alicuotaService.findById(servicioRequest.getIdAlicuota());
+
         Servicio aActualizar = this.findServicioById(idServicio);
 
         servicioMapper.updateFromDtoServicio(servicioRequest, aActualizar);
