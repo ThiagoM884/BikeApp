@@ -56,6 +56,8 @@ public class AlicuotaServiceImpl implements IAlicuotaService{
     public void deleteAlicuota(Long id) {
         Alicuota alicuota = this.findById(id);
         alicuota.setActivo(false);
+
+        alicuotaRepository.save(alicuota);
     }
 
     @Override
