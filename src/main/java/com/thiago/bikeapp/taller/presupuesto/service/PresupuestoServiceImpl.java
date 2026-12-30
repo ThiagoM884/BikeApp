@@ -9,6 +9,7 @@ import com.thiago.bikeapp.padron.cliente.domain.Cliente;
 import com.thiago.bikeapp.padron.cliente.service.IClienteService;
 import com.thiago.bikeapp.padron.servicio.domain.Servicio;
 import com.thiago.bikeapp.padron.servicio.service.IServicioService;
+import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import com.thiago.bikeapp.taller.presupuesto.domain.DetallePresupuesto;
 import com.thiago.bikeapp.taller.presupuesto.domain.EstadoPresupuesto;
 import com.thiago.bikeapp.taller.presupuesto.domain.Presupuesto;
@@ -45,7 +46,7 @@ public class PresupuestoServiceImpl implements IPresupuestoService {
     @Override
     public Presupuesto findById(Long idPresupuesto) {
         return presupuestoRepository.findById(idPresupuesto).orElseThrow(
-                () -> new RuntimeException("No se encontro el presupuesto con id: " + idPresupuesto)
+                () -> new ResourceNotFoundException("No se encontro el presupuesto con id: " + idPresupuesto)
         );
     }
 

@@ -4,6 +4,7 @@ import com.thiago.bikeapp.padron.servicio.domain.CategoriaServicio;
 import com.thiago.bikeapp.padron.servicio.dto.CategoriaServicioDto;
 import com.thiago.bikeapp.padron.servicio.mapper.CategoriaServicioMapper;
 import com.thiago.bikeapp.padron.servicio.repository.CategoriaServicioRepository;
+import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -33,7 +34,7 @@ public class CategoriaServicioServiceImpl implements ICategoriaServicioService {
     @Override
     public CategoriaServicio findById(Long idCategoria) {
         return categoriaServicioRepository.findById(idCategoria).orElseThrow(
-                () -> new RuntimeException("No se encontró la categoria servicio con id: " + idCategoria)
+                () -> new ResourceNotFoundException("No se encontró la categoria servicio con id: " + idCategoria)
         );
     }
 

@@ -6,6 +6,7 @@ import com.thiago.bikeapp.padron.marca_modelo.dto.ModeloRequest;
 import com.thiago.bikeapp.padron.marca_modelo.mapper.ModeloMapper;
 import com.thiago.bikeapp.padron.marca_modelo.repository.MarcaRepository;
 import com.thiago.bikeapp.padron.marca_modelo.repository.ModeloRepository;
+import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -89,7 +90,7 @@ public class ModeloServiceImpl implements IModeloService{
     @Override
     public Modelo buscarPorIdModelo(Long id) {
         return modeloRepository.findById(id).orElseThrow(
-                ()-> new RuntimeException("No se encontro el modelo con id: " + id) );
+                ()-> new ResourceNotFoundException("No se encontro el modelo con id: " + id) );
     }
 
     @Override
