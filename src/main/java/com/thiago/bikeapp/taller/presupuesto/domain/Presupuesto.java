@@ -34,7 +34,8 @@ public class Presupuesto {
     private String problemaReportado;
 
     @Column(name = "estado", nullable = false)
-    private String estado;
+    @Enumerated(EnumType.STRING)
+    private EstadoPresupuesto estado;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(
@@ -68,20 +69,20 @@ public class Presupuesto {
 
     }
 
-    public Presupuesto(BigDecimal total, BigDecimal totalIva, BigDecimal subtotal, Set<DetallePresupuesto> detalles, Cliente cliente, Bicicleta bicicleta, String estado, String problemaReportado, String estadoGeneral, String motivoIngreso, LocalDate fecha, String numero, Long id) {
-        this.total = total;
-        this.totalIva = totalIva;
-        this.subtotal = subtotal;
-        this.detalles = detalles;
-        this.cliente = cliente;
-        this.bicicleta = bicicleta;
-        this.estado = estado;
-        this.problemaReportado = problemaReportado;
-        this.estadoGeneral = estadoGeneral;
-        this.motivoIngreso = motivoIngreso;
-        this.fechaEmision = fecha;
-        this.numero = numero;
+    public Presupuesto(Long id, String numero, LocalDate fechaEmision, String motivoIngreso, String estadoGeneral, String problemaReportado, EstadoPresupuesto estado, Bicicleta bicicleta, Cliente cliente, Set<DetallePresupuesto> detalles, BigDecimal subtotal, BigDecimal totalIva, BigDecimal total) {
         this.id = id;
+        this.numero = numero;
+        this.fechaEmision = fechaEmision;
+        this.motivoIngreso = motivoIngreso;
+        this.estadoGeneral = estadoGeneral;
+        this.problemaReportado = problemaReportado;
+        this.estado = estado;
+        this.bicicleta = bicicleta;
+        this.cliente = cliente;
+        this.detalles = detalles;
+        this.subtotal = subtotal;
+        this.totalIva = totalIva;
+        this.total = total;
     }
 
     public Long getId() {
@@ -132,11 +133,11 @@ public class Presupuesto {
         this.problemaReportado = problemaReportado;
     }
 
-    public String getEstado() {
+    public EstadoPresupuesto getEstado() {
         return estado;
     }
 
-    public void setEstado(String estado) {
+    public void setEstado(EstadoPresupuesto estado) {
         this.estado = estado;
     }
 

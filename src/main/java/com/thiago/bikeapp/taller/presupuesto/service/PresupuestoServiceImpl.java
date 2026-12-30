@@ -64,7 +64,7 @@ public class PresupuestoServiceImpl implements IPresupuestoService {
         Presupuesto presupuesto = presupuestoMapper.toEntity(request);
         presupuesto.setCliente( cliente );
         presupuesto.setBicicleta( bicicleta );
-        presupuesto.setEstado(String.valueOf(EstadoPresupuesto.BORRADOR));
+        presupuesto.setEstado(EstadoPresupuesto.BORRADOR);
         presupuesto.setFechaEmision(LocalDate.now());
         presupuesto.setNumero( String.format("PRES-%06d", presupuestoRepository.getNextValueSequence()));
 

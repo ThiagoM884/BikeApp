@@ -66,7 +66,7 @@ public class AlicuotaController {
                 .build();
     }
 
-    @PatchMapping("/{id}/activas")
+    @PatchMapping("/{id}/activar")
     public ResponseEntity<AlicuotaDto> activarAlicuota(@PathVariable Long id) {
 
         Alicuota alicuota = alicuotaService.activarAlicuota(id);

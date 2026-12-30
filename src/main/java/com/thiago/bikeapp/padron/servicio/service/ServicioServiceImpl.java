@@ -68,6 +68,7 @@ public class ServicioServiceImpl implements IServicioService {
 
         Servicio aGuardar = servicioMapper.toEntity(servicioRequest);
         aGuardar.setCategoriaServicio(categoriaServicio);
+        aGuardar.setAlicuota(alicuota);
 
         return servicioRepository.save(aGuardar);
     }
@@ -81,7 +82,7 @@ public class ServicioServiceImpl implements IServicioService {
 
         servicioMapper.updateFromDtoServicio(servicioRequest, aActualizar);
         aActualizar.setCategoriaServicio(categoriaServicio);
-
+        aActualizar.setAlicuota(alicuota);
         return servicioRepository.save(aActualizar);
     }
 
