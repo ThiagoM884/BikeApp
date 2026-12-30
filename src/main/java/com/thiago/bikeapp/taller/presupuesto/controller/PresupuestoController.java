@@ -9,10 +9,7 @@ import com.thiago.bikeapp.taller.presupuesto.service.IPresupuestoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/presupuestos")
@@ -24,6 +21,18 @@ public class PresupuestoController {
     public PresupuestoController(IPresupuestoService presupuestoService, PresupuestoMapper presupuestoMapper) {
         this.presupuestoService = presupuestoService;
         this.presupuestoMapper = presupuestoMapper;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PresupuestoResponse> findByIdPresupuesto(@PathVariable Long id) {
+
+        Presupuesto presupuesto = presupuestoService.findById(id);
+
+
+        return new ResponseEntity<>(
+                presupuestoMapper.toDto(presupuesto),
+                HttpStatus.OK
+        );
     }
 
     @PostMapping

@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -21,8 +22,8 @@ public class Presupuesto {
     @Column(name = "numero", length = 50, nullable = false, unique = true)
     private String numero;
 
-    @Column(name = "fecha", nullable = false)
-    private LocalDate fechaEmision;
+    @Column(name = "fecha_emision", nullable = false)
+    private LocalDateTime fechaEmision;
 
     @Column(name = "motivo_ingreso", length = 100, nullable = false)
     private String motivoIngreso;
@@ -69,7 +70,7 @@ public class Presupuesto {
 
     }
 
-    public Presupuesto(Long id, String numero, LocalDate fechaEmision, String motivoIngreso, String estadoGeneral, String problemaReportado, EstadoPresupuesto estado, Bicicleta bicicleta, Cliente cliente, Set<DetallePresupuesto> detalles, BigDecimal subtotal, BigDecimal totalIva, BigDecimal total) {
+    public Presupuesto(Long id, String numero, LocalDateTime fechaEmision, String motivoIngreso, String estadoGeneral, String problemaReportado, EstadoPresupuesto estado, Bicicleta bicicleta, Cliente cliente, Set<DetallePresupuesto> detalles, BigDecimal subtotal, BigDecimal totalIva, BigDecimal total) {
         this.id = id;
         this.numero = numero;
         this.fechaEmision = fechaEmision;
@@ -101,12 +102,12 @@ public class Presupuesto {
         this.numero = numero;
     }
 
-    public LocalDate getFechaEmision() {
+    public LocalDateTime getFechaEmision() {
         return fechaEmision;
     }
 
-    public void setFechaEmision(LocalDate fecha) {
-        this.fechaEmision = fecha;
+    public void setFechaEmision(LocalDateTime fechaEmision) {
+        this.fechaEmision = fechaEmision;
     }
 
     public String getMotivoIngreso() {

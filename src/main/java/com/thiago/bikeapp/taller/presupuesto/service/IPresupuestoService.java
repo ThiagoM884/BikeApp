@@ -5,6 +5,6 @@ import com.thiago.bikeapp.taller.presupuesto.dto.PresupuestoRequest;
 
 public interface IPresupuestoService {
 
-
+    Presupuesto findById(Long idPresupuesto);
     Presupuesto savePresupuesto(PresupuestoRequest request);
 }

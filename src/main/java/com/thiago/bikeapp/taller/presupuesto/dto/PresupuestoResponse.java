@@ -6,6 +6,7 @@ import com.thiago.bikeapp.taller.presupuesto.domain.EstadoPresupuesto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Set;
 
 public class PresupuestoResponse {
@@ -13,7 +14,7 @@ public class PresupuestoResponse {
     private Long id;
 
     private String numero;
-    private LocalDate fechaEmision;
+    private LocalDateTime fechaEmision;
     private EstadoPresupuesto estado;
 
     private String motivoIngreso;
@@ -34,7 +35,7 @@ public class PresupuestoResponse {
 
     public PresupuestoResponse(){};
 
-    public PresupuestoResponse(Long id, String numero, LocalDate fechaEmision, EstadoPresupuesto estado, String motivoIngreso, String estadoGeneral, String problemaReportado, BigDecimal subtotal, BigDecimal totalIva, BigDecimal total, ClienteResponse cliente, BicicletaResponse bicicleta, Set<DetallePresupuestoResponse> detalles) {
+    public PresupuestoResponse(Long id, String numero, LocalDateTime fechaEmision, EstadoPresupuesto estado, String motivoIngreso, String estadoGeneral, String problemaReportado, BigDecimal subtotal, BigDecimal totalIva, BigDecimal total, ClienteResponse cliente, BicicletaResponse bicicleta, Set<DetallePresupuestoResponse> detalles) {
         this.id = id;
         this.numero = numero;
         this.fechaEmision = fechaEmision;
@@ -66,11 +67,11 @@ public class PresupuestoResponse {
         this.numero = numero;
     }
 
-    public LocalDate getFechaEmision() {
+    public LocalDateTime getFechaEmision() {
         return fechaEmision;
     }
 
-    public void setFechaEmision(LocalDate fechaEmision) {
+    public void setFechaEmision(LocalDateTime fechaEmision) {
         this.fechaEmision = fechaEmision;
     }
 

@@ -20,6 +20,9 @@ public interface PresupuestoMapper {
     @Mapping(target = "fechaEmision", ignore = true)
     @Mapping(target = "numero", ignore = true)
     @Mapping(target = "estado", ignore = true)
+    @Mapping(target = "subtotal", ignore = true)
+    @Mapping(target = "totalIva", ignore = true)
+    @Mapping(target = "total", ignore = true)
     Presupuesto toEntity(PresupuestoRequest presupuestoRequest);
 
 

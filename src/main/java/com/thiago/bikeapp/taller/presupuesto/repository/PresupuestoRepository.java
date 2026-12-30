@@ -8,6 +8,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PresupuestoRepository extends JpaRepository<Presupuesto, Long> {
 
+
+
     @Query(value="SELECT NEXTVAL('padron.secuencia_presupuesto')", nativeQuery = true)
     Long getNextValueSequence();
 }
