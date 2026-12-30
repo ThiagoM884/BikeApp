@@ -8,6 +8,7 @@ import com.thiago.bikeapp.padron.servicio.dto.ServicioRequest;
 import com.thiago.bikeapp.padron.servicio.dto.ServicioResponse;
 import com.thiago.bikeapp.padron.servicio.mapper.ServicioMapper;
 import com.thiago.bikeapp.padron.servicio.repository.ServicioRepository;
+import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -57,7 +58,7 @@ public class ServicioServiceImpl implements IServicioService {
     @Override
     public Servicio findServicioById(Long idServicio) {
         return servicioRepository.findById(idServicio).orElseThrow(
-                () -> new RuntimeException("No se encontró el servicio con id: "+ idServicio)
+                () -> new ResourceNotFoundException("No se encontró el servicio con id: "+ idServicio)
         );
     }
 

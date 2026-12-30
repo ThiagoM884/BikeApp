@@ -11,6 +11,7 @@ import com.thiago.bikeapp.padron.marca_modelo.service.IModeloService;
 import com.thiago.bikeapp.padron.rodado_talle.domain.Rodado;
 import com.thiago.bikeapp.padron.rodado_talle.domain.Talle;
 import com.thiago.bikeapp.padron.rodado_talle.service.IEspecificacionService;
+import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -53,7 +54,7 @@ public class BicicletaServiceImpl implements IBicicletaService{
     @Override
     public Bicicleta buscarPorId(Long idCliente, Long idBicicleta) {
         return bicicletaRepository.findByCliente_IdAndId(idCliente, idBicicleta).orElseThrow(
-                () -> new RuntimeException("No se encontró la bicicleta correspondiente con id: "+ idBicicleta + " y cliente id: " + idCliente)
+                () -> new ResourceNotFoundException("No se encontró la bicicleta correspondiente con id: "+ idBicicleta + " y cliente id: " + idCliente)
         );
     }
 

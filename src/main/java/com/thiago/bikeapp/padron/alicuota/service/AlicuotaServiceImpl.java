@@ -3,6 +3,7 @@ package com.thiago.bikeapp.padron.alicuota.service;
 import com.thiago.bikeapp.padron.alicuota.domain.Alicuota;
 import com.thiago.bikeapp.padron.alicuota.dto.AlicuotaDto;
 import com.thiago.bikeapp.padron.alicuota.repository.AlicuotaRepository;
+import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class AlicuotaServiceImpl implements IAlicuotaService{
     @Override
     public Alicuota findById(Long id) {
         return alicuotaRepository.findById(id).orElseThrow(
-                () -> new RuntimeException("No se encontró la alicuota con id: " + id)
+                () -> new ResourceNotFoundException("No se encontró la alicuota con id: " + id)
         );
     }
 

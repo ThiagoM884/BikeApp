@@ -6,6 +6,7 @@ import com.thiago.bikeapp.padron.rodado_talle.dto.RodadoDto;
 import com.thiago.bikeapp.padron.rodado_talle.dto.TalleDto;
 import com.thiago.bikeapp.padron.rodado_talle.repository.RodadoRepository;
 import com.thiago.bikeapp.padron.rodado_talle.repository.TalleRepository;
+import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,7 +31,7 @@ public class EspecifacionServiceImpl implements IEspecificacionService{
     @Override
     public Talle findByIdTalle(Integer idTalle) {
         return talleRepository.findById(idTalle).orElseThrow(
-                () -> new RuntimeException("No se encontró el talle con id: " + idTalle)
+                () -> new ResourceNotFoundException("No se encontró el talle con id: " + idTalle)
         );
     }
 
@@ -63,7 +64,7 @@ public class EspecifacionServiceImpl implements IEspecificacionService{
     @Override
     public Rodado findByIdRodado(Integer idRodado) {
         return rodadoRepository.findById(idRodado).orElseThrow(
-                () -> new RuntimeException("No se encontro el rodado con id: " + idRodado)
+                () -> new ResourceNotFoundException("No se encontro el rodado con id: " + idRodado)
         );
     }
 

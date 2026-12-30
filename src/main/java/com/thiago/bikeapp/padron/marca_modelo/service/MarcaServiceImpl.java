@@ -4,6 +4,7 @@ import com.thiago.bikeapp.padron.marca_modelo.domain.Marca;
 import com.thiago.bikeapp.padron.marca_modelo.dto.MarcaRequest;
 import com.thiago.bikeapp.padron.marca_modelo.mapper.MarcaMapper;
 import com.thiago.bikeapp.padron.marca_modelo.repository.MarcaRepository;
+import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
@@ -46,7 +47,7 @@ public class MarcaServiceImpl implements IMarcaService{
     @Override
     public Marca findMarcaById(Long id) {
         return this.marcaRepository.findById(id).orElseThrow(
-                () -> new RuntimeException("No se encontro la marca con id: " + id)
+                () -> new ResourceNotFoundException("No se encontro la marca con id: " + id)
         );
     }
 

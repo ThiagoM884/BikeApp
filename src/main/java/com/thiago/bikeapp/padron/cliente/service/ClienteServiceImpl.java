@@ -5,6 +5,7 @@ import com.thiago.bikeapp.padron.cliente.dto.ClienteRequest;
 import com.thiago.bikeapp.padron.cliente.dto.ClienteResponse;
 import com.thiago.bikeapp.padron.cliente.mapper.ClienteMapper;
 import com.thiago.bikeapp.padron.cliente.repository.ClienteRepository;
+import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
@@ -45,7 +46,7 @@ public class ClienteServiceImpl implements IClienteService {
     @Override
     public Cliente getClienteById(Long id) {
         return this.clienteRepository.findById(id).orElseThrow(
-                () -> new RuntimeException("No fue encontrado el cliente con id: " + id)
+                () -> new ResourceNotFoundException("No fue encontrado el cliente con id: " + id)
         );
     }
 
@@ -82,7 +83,7 @@ public class ClienteServiceImpl implements IClienteService {
         Cliente clienteActivar = this.getClienteById(id);
 
         if(clienteActivar.isEstado()) {
-            throw new RuntimeException("El cliente ya se encuentra activado.");
+            throw new IllegalArgumentException("El cliente ya se encuentra activado.");
         }
 
         clienteActivar.setEstado(true);
