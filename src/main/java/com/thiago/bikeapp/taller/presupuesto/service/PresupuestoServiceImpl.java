@@ -15,8 +15,13 @@ import com.thiago.bikeapp.taller.presupuesto.domain.EstadoPresupuesto;
 import com.thiago.bikeapp.taller.presupuesto.domain.Presupuesto;
 import com.thiago.bikeapp.taller.presupuesto.dto.DetallePresupuestoRequest;
 import com.thiago.bikeapp.taller.presupuesto.dto.PresupuestoRequest;
+import com.thiago.bikeapp.taller.presupuesto.dto.PresupuestoResponse;
 import com.thiago.bikeapp.taller.presupuesto.mapper.PresupuestoMapper;
 import com.thiago.bikeapp.taller.presupuesto.repository.PresupuestoRepository;
+import com.thiago.bikeapp.taller.presupuesto.repository.specification.PresupuestoSpecification;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +29,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class PresupuestoServiceImpl implements IPresupuestoService {
@@ -41,6 +47,34 @@ public class PresupuestoServiceImpl implements IPresupuestoService {
         this.servicioService = servicioService;
         this.presupuestoRepository = presupuestoRepository;
         this.presupuestoMapper = presupuestoMapper;
+    }
+
+    @Override
+    public Page<PresupuestoResponse> findAllByFiltros(EstadoPresupuesto estado, Long clienteId, LocalDate fechaInicial, LocalDate fechaFin, Pageable pageable) {
+        Page<Presupuesto> pagePresupuesto;
+
+
+        LocalDateTime inicio = fechaInicial != null ? fechaInicial.atStartOfDay() : null;
+        LocalDateTime fin = fechaFin != null ? fechaFin.atStartOfDay() : null;
+
+        pagePresupuesto = presupuestoRepository.findAll(
+                PresupuestoSpecification.conFiltros(
+                        estado,
+                        clienteId,
+                        inicio,
+                        fin
+                ),
+                pageable
+        );
+
+        List<PresupuestoResponse> presupuestos = pagePresupuesto.stream()
+                .map(presupuestoMapper::toDto).toList();
+
+        return new PageImpl<>(
+                presupuestos,
+                pageable,
+                pagePresupuesto.getTotalElements()
+        );
     }
 
     @Override

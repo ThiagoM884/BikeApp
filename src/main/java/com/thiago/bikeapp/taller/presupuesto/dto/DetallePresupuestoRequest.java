@@ -13,7 +13,7 @@ public class DetallePresupuestoRequest {
     private Long idServicio;
 
     @NotNull(message = "La cantidad es obligatoria. ")
-    @Min(value = 1)
+    @Min(value = 1, message = "La cantidad minima permitida es 1")
     private Integer cantidad;
 
 

@@ -10,6 +10,8 @@ import com.thiago.bikeapp.taller.presupuesto.dto.PresupuestoResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring", uses = {ClienteMapper.class, BicicletaMapper.class, DetallePresupuestoMapper.class})
 public interface PresupuestoMapper {
 
@@ -28,4 +30,6 @@ public interface PresupuestoMapper {
 
 
     PresupuestoResponse toDto(Presupuesto presupuesto);
+
+    List<PresupuestoResponse> toDtoList(List<Presupuesto> presupuestos);
 }
