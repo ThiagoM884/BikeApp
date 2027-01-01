@@ -33,12 +33,11 @@ public class PresupuestoController {
     public ResponseEntity<Page<PresupuestoResponse>> getPresupuestos(
             @RequestParam(required = false, name = "estado") EstadoPresupuesto estado,
             @RequestParam(required = false, name = "clienteId") Long clienteId,
-            @RequestParam(required = false, name = "fechaInicial")LocalDate fechaInicial,
+            @RequestParam(required = false, name = "fechaInicial") LocalDate fechaInicial,
             @RequestParam(required = false, name = "fechaFinal") LocalDate fechaFinal,
             @PageableDefault(size = 10, page = 0) Pageable pageable
-            )
-    {
-        Page<PresupuestoResponse> presupuestos = presupuestoService.findAllByFiltros(estado,clienteId,fechaInicial,fechaFinal,pageable);
+    ) {
+        Page<PresupuestoResponse> presupuestos = presupuestoService.findAllByFiltros(estado, clienteId, fechaInicial, fechaFinal, pageable);
 
         return new ResponseEntity<>(
                 presupuestos,
@@ -66,6 +65,61 @@ public class PresupuestoController {
         return new ResponseEntity<>(
                 presupuestoMapper.toDto(presupuesto),
                 HttpStatus.CREATED
+        );
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PresupuestoResponse> updatePresupuesto(@PathVariable Long id,
+                                                                 @Valid @RequestBody PresupuestoRequest request) {
+
+        Presupuesto presupuesto = presupuestoService.updatePresupuesto(id, request);
+
+        return new ResponseEntity<>(
+                presupuestoMapper.toDto(presupuesto),
+                HttpStatus.OK
+        );
+    }
+
+
+    @PatchMapping("/{id}/enviar")
+    public ResponseEntity<PresupuestoResponse> enviarPresupuesto(@PathVariable Long id) {
+        Presupuesto presupuesto = presupuestoService.enviarPresupuesto(id);
+        return new ResponseEntity<>(
+                presupuestoMapper.toDto(presupuesto),
+                HttpStatus.OK
+        );
+    }
+
+
+    @PatchMapping("/{id}/aprobar")
+    public ResponseEntity<PresupuestoResponse> aprobarPresupuesto(@PathVariable Long id) {
+        Presupuesto presupuesto = presupuestoService.aprobarPresupuesto(id);
+
+
+        return new ResponseEntity<>(
+                presupuestoMapper.toDto(presupuesto),
+                HttpStatus.OK
+        );
+
+    }
+
+    @PatchMapping("/{id}/cancelar")
+    public ResponseEntity<PresupuestoResponse> cancelarPresupuesto(@PathVariable Long id) {
+        Presupuesto presupuesto = presupuestoService.cancelarPresupuesto(id);
+
+        return new ResponseEntity<>(
+                presupuestoMapper.toDto(presupuesto),
+                HttpStatus.OK
+        );
+    }
+
+    @PatchMapping("/{id}/rechazar")
+    public ResponseEntity<PresupuestoResponse> rechazarPresupuesto(@PathVariable Long id) {
+        Presupuesto presupuesto = presupuestoService.cancelarPresupuesto(id);
+
+        return new ResponseEntity<>(
+                presupuestoMapper.toDto(presupuesto),
+                HttpStatus.OK
         );
     }
 }

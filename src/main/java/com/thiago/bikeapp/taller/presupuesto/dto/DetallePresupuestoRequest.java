@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 public class DetallePresupuestoRequest {
 
 
+    private Long id;
 
     // TODO: Provisionalmente, porque no tenemos todavia implementado Producto.
     @NotNull(message = "El servicio es obligatorio.")
@@ -17,10 +18,18 @@ public class DetallePresupuestoRequest {
     private Integer cantidad;
 
 
-
-    public DetallePresupuestoRequest( Long idServicio, Integer cantidad) {
+    public DetallePresupuestoRequest(Long id, Long idServicio, Integer cantidad) {
+        this.id = id;
         this.idServicio = idServicio;
         this.cantidad = cantidad;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Long getIdServicio() {

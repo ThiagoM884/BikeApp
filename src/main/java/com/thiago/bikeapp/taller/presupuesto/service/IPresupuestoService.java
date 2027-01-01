@@ -8,11 +8,19 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public interface IPresupuestoService {
 
     Page<PresupuestoResponse> findAllByFiltros(EstadoPresupuesto estado, Long clienteId, LocalDate fechaInicial, LocalDate fechaFin, Pageable pageable);
     Presupuesto findById(Long idPresupuesto);
     Presupuesto savePresupuesto(PresupuestoRequest request);
+    Presupuesto updatePresupuesto(Long idPresupuesto, PresupuestoRequest request);
+
+    Presupuesto enviarPresupuesto(Long id);
+
+    Presupuesto aprobarPresupuesto(Long id);
+
+    Presupuesto cancelarPresupuesto(Long id);
+
+    Presupuesto rechazarPresupuesto(Long id);
 }
