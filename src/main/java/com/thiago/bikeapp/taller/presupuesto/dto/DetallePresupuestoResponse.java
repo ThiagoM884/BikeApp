@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 public class DetallePresupuestoResponse {
 
+    private Long id;
     private String descripcion;
     private Integer cantidad;
     private BigDecimal precioUnitario;
@@ -15,7 +16,8 @@ public class DetallePresupuestoResponse {
 
     public DetallePresupuestoResponse(){}
 
-    public DetallePresupuestoResponse(String descripcion, Integer cantidad, BigDecimal precioUnitario, BigDecimal alicuotaIva, BigDecimal subtotal, BigDecimal importeIva, BigDecimal total) {
+    public DetallePresupuestoResponse(Long id, String descripcion, Integer cantidad, BigDecimal precioUnitario, BigDecimal alicuotaIva, BigDecimal subtotal, BigDecimal importeIva, BigDecimal total) {
+        this.id = id;
         this.descripcion = descripcion;
         this.cantidad = cantidad;
         this.precioUnitario = precioUnitario;
@@ -23,6 +25,14 @@ public class DetallePresupuestoResponse {
         this.subtotal = subtotal;
         this.importeIva = importeIva;
         this.total = total;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getDescripcion() {
