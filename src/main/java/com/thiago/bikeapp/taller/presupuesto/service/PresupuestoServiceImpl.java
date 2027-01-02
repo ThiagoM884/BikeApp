@@ -9,6 +9,7 @@ import com.thiago.bikeapp.padron.cliente.domain.Cliente;
 import com.thiago.bikeapp.padron.cliente.service.IClienteService;
 import com.thiago.bikeapp.padron.servicio.domain.Servicio;
 import com.thiago.bikeapp.padron.servicio.service.IServicioService;
+import com.thiago.bikeapp.shared.exception.BusinessException;
 import com.thiago.bikeapp.shared.exception.ResourceNotFoundException;
 import com.thiago.bikeapp.taller.presupuesto.domain.DetallePresupuesto;
 import com.thiago.bikeapp.taller.presupuesto.domain.EstadoPresupuesto;
@@ -310,7 +311,7 @@ public class PresupuestoServiceImpl implements IPresupuestoService {
         Presupuesto presupuesto = findById(id);
 
         if(presupuesto.getEstado() != EstadoPresupuesto.BORRADOR) {
-            throw new IllegalStateException("Sólo se pueden enviar presupuestos en estado borrador");
+            throw new BusinessException("Sólo se pueden enviar presupuestos en estado borrador");
         }
 
         presupuesto.setEstado(EstadoPresupuesto.PENDIENTE_APROBACION);
@@ -323,7 +324,7 @@ public class PresupuestoServiceImpl implements IPresupuestoService {
         Presupuesto presupuesto = findById(id);
 
         if(presupuesto.getEstado() != EstadoPresupuesto.PENDIENTE_APROBACION) {
-            throw new IllegalStateException("Sólo se pueden aceptar presupuestos en estado pendiente de aprobación");
+            throw new BusinessException("Sólo se pueden aceptar presupuestos en estado pendiente de aprobación");
         }
 
         presupuesto.setEstado(EstadoPresupuesto.APROBADO);
@@ -337,7 +338,7 @@ public class PresupuestoServiceImpl implements IPresupuestoService {
 
         if(!(presupuesto.getEstado() == EstadoPresupuesto.BORRADOR) &&
                 !(presupuesto.getEstado() == EstadoPresupuesto.PENDIENTE_APROBACION)) {
-            throw new IllegalStateException("Sólo se pueden cancelar presupuestos en estado borrador o pendiente de aprobación");
+            throw new BusinessException("Sólo se pueden cancelar presupuestos en estado borrador o pendiente de aprobación");
         }
 
         presupuesto.setEstado(EstadoPresupuesto.CANCELADO);
@@ -350,7 +351,7 @@ public class PresupuestoServiceImpl implements IPresupuestoService {
         Presupuesto presupuesto = findById(id);
 
         if(presupuesto.getEstado() != EstadoPresupuesto.PENDIENTE_APROBACION) {
-            throw new IllegalStateException("Sólo se puede rechazar presupuestos en estado pendiente de aprobación");
+            throw new BusinessException("Sólo se puede rechazar presupuestos en estado pendiente de aprobación");
         }
 
         presupuesto.setEstado(EstadoPresupuesto.RECHAZADO);
