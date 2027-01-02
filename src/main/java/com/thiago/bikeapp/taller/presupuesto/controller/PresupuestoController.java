@@ -115,7 +115,7 @@ public class PresupuestoController {
 
     @PatchMapping("/{id}/rechazar")
     public ResponseEntity<PresupuestoResponse> rechazarPresupuesto(@PathVariable Long id) {
-        Presupuesto presupuesto = presupuestoService.cancelarPresupuesto(id);
+        Presupuesto presupuesto = presupuestoService.rechazarPresupuesto(id);
 
         return new ResponseEntity<>(
                 presupuestoMapper.toDto(presupuesto),
